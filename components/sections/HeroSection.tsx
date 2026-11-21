@@ -1,4 +1,3 @@
-
 // components/sections/HeroSection.tsx
 "use client";
 
@@ -19,16 +18,13 @@ export default function HeroSection() {
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.5, 0]);
 
-  // Animate the yellow sidebar from right
-  const sidebarX = useTransform(scrollYProgress, [0, 0.3], [0, 100]);
-
   return (
     <section
       ref={sectionRef}
       id="hero"
     >
       <div className="
-        min-h-screen w-full
+        min-h-[calc(100svh-4rem)] md:min-h-screen w-full
         bg-black text-white
         relative
         flex
@@ -51,66 +47,46 @@ export default function HeroSection() {
 
         {/* 2. Main content area (left side) */}
         <div className="
-        flex-grow relative z-10 
-        flex items-center            /* ★ 1. flex items-center をここに移動 */
-        px-6 md:px-12                 /* ★ 2. pl- (左) の代わりに px- (左右) を適用 */
-      ">
+          flex-grow relative z-10
+          flex items-center
+          px-5 sm:px-8 md:px-16
+        ">
+          <div className="w-full">
+            <motion.h2
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.8,
+                ease: "easeOut",
+                staggerChildren: 0.2
+              }}
+              className="
+                text-[clamp(3.25rem,14vw,10rem)] xl:text-[14rem]
+                font-bold text-left
+                bg-clip-text
+                bg-[repeating-linear-gradient(135deg,#ffffff,#ffffff_3px,transparent_3px,transparent_8px)]
+                leading-none
+              "
+            >
+              <p>TOHRU</p>
+              <div className="grid">
+                <p>DJUNAEDI</p>
 
-          {/* 2. Main content area (left side) */}
-          <div className="
-        flex-grow relative z-10 
-        flex items-center         /* 親が子(div)を上下中央に配置 */
-        px-6 md:px-12              /* 左右のパディング */
-      ">
+                {/* The container below manages the alignment of 'SATO' and the description */}
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end w-full gap-3 sm:gap-4">
+                  <p>SATO</p>
 
-            <div className="w-full">
-
-              <motion.h2
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.8,
-                  ease: "easeOut",
-                  staggerChildren: 0.2
-                  // ...
-                }}
-                className="
-              text-[10rem] xl:text-[14rem]
-              font-bold text-left
-              bg-clip-text
-              bg-[repeating-linear-gradient(135deg,#ffffff,#ffffff_3px,transparent_3px,transparent_8px)]
-              leading-none
-            "
-              >
-                <p>TOHRU</p>
-                <div className='grid'>
-                  <p>DJUNAEDI</p>
-
-                  {/* The container below manages the alignment of 'SATO' and the description */}
-                  <div className='flex justify-between items-end w-full'> {/* Added justify-between and w-full */}
-
-                    {/* This <p> is naturally aligned to the left because of justify-between */}
-                    <p>SATO</p>
-
-                    {/* This <div> is pushed to the far right */}
-                    <div className="text-lg text-right text-white">
-                      {/* <p className=''>sometimes</p>
-                      <div className='flex gap-2 justify-end'>
-                        <p className='font-bold text-3xl'>ARTIST</p>
-                        <p className=''>mostly</p>
-                      </div> */}
-                      <p className='font-bold text-4xl'> DEVELOPER</p>
-                    </div>
+                  <div className="text-left sm:text-right text-white">
+                    <p className="font-bold text-xl sm:text-2xl md:text-4xl tracking-wide">
+                      DEVELOPER
+                    </p>
                   </div>
                 </div>
-              </motion.h2>
-            </div>
+              </div>
+            </motion.h2>
           </div>
         </div>
       </div>
-
-
-
     </section>
   );
 }

@@ -42,7 +42,8 @@ export default function ContactSection() {
           bg-black text-white
           relative
           overflow-hidden
-          py-20
+          py-16 md:py-20
+          flex items-center
         "
       >
         {/* Background texture */}
@@ -56,7 +57,7 @@ export default function ContactSection() {
           />
         </motion.div>
 
-        <div className="relative z-10 container mx-auto px-6 md:px-[223]">
+        <div className="relative z-10 container mx-auto px-6 md:px-12 lg:px-24">
           {/* Title */}
           <motion.h2
             style={{ opacity: titleOpacity }}
@@ -65,34 +66,29 @@ export default function ContactSection() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="
-              text-7xl md:text-9xl font-bold text-center
-              mb-16
-              "
+              text-5xl sm:text-7xl md:text-9xl font-bold text-center
+              mb-10 md:mb-16
+            "
           >
             GET IN TOUCH
           </motion.h2>
 
-
           {/* Two-column layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
-
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 max-w-7xl mx-auto">
             {/* Left Column: Description */}
-
-
-
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="space-y-4 text-lg text-gray-300 leading-relaxed"
+              className="space-y-4 text-base sm:text-lg text-gray-300 leading-relaxed"
             >
               <p>
-                I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
+                I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
               </p>
 
               <p>
-                Whether you're looking for a developer to bring your project to life, need help with
+                Whether you&apos;re looking for a developer to bring your project to life, need help with
                 web development, or just want to connect and chat about tech,
                 feel free to reach out.
               </p>
@@ -108,9 +104,9 @@ export default function ContactSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.7 }}
-              className="pt-6"
+              className="pt-2 lg:pt-6"
             >
-              <h4 className="text-2xl font-bold mb-4 text-white">CONTACT METHODS</h4>
+              <h4 className="text-xl sm:text-2xl font-bold mb-4 text-white">CONTACT METHODS</h4>
               <div className="flex flex-wrap gap-3">
                 {contactLinks.map((link, index) => (
                   <motion.a
@@ -125,6 +121,7 @@ export default function ContactSection() {
                     whileHover={{ scale: 1.05, backgroundColor: '#fdfd1f' }}
                     className="
                       px-4 py-2
+                      text-sm sm:text-base
                       text-white font-semibold
                       border-2 border-gray-300
                       transition-colors
@@ -136,13 +133,12 @@ export default function ContactSection() {
                 ))}
               </div>
             </motion.div>
-
           </div>
         </div>
       </section>
 
       {/* Footer / Credits Section */}
-      <footer className="w-full bg-black relative overflow-hidden">
+      <footer className="w-full bg-black relative overflow-hidden py-8 md:py-10">
         {/* Background texture */}
         <div className="absolute inset-0 opacity-5">
           <Image
@@ -153,28 +149,22 @@ export default function ContactSection() {
           />
         </div>
 
-        <div className="relative z-10 container mx-auto px-6 text-center">
-          {/* Tech stack info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-gray-400"
-          >
-
-          </motion.div>
-          <div className='flex justify-center items-end text-center gap-x-4'>
-            <p className='text-9xl font-bold text-gray-300'>
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 text-center">
+          <div className="flex flex-col md:flex-row flex-wrap justify-center items-center md:items-end text-center gap-x-4 gap-y-2">
+            <p className="text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold text-gray-300 leading-none">
               TOHRU
             </p>
-            <div className='mb-2'>
-              <p className="text-lg">
+            <div className="md:mb-2">
+              <p className="text-xs sm:text-sm md:text-lg text-gray-400">
                 THIS SITE HAS BEEN CREATED BY
               </p>
-              <p className='text-8xl font-bold text-gray-300'> DJUNAEDI </p>
+              <p className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-gray-300 leading-none">
+                DJUNAEDI
+              </p>
             </div>
-            <p className='text-9xl font-bold text-gray-300'>SATO</p>
+            <p className="text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-bold text-gray-300 leading-none">
+              SATO
+            </p>
           </div>
         </div>
       </footer>
