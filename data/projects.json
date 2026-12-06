@@ -23,6 +23,22 @@
     "liveSiteUrl": "https://oekakusa.web.app/"
   },
   {
+    "id": 7,
+    "title": "JASTIP!",
+    "videoId": "Dn5GslWsm84",
+    "mascotVideo": null,
+    "mascotTitle": null,
+    "description": "JASTIP! is a competitive hybrid board game for up to five players that combines physical tabletop strategy with an iOS companion app. Players shop across five themed stores on the physical board, scan item tiles into the app to uncover hidden session-randomized weights, pack polyomino pieces into weight-limited suitcases, and race to complete shared and personal orders amid unpredictable round events.\n\nThe iOS app is built with SwiftUI, UIKit gesture handling, and CoreHaptics, powered by Firebase (Auth & Firestore) for real-time multiplayer sync across turns, hidden item weights, events, and final scores. Its in-app scanner uses Vision for QR detection, combining CoreMotion orientation data with CoreVideo pixel analysis on the rear camera to determine whether the phone is resting on a table or lifted in hand and automatically choose the front or back camera.",
+    "techstacks": [
+      "SwiftUI",
+      "CoreMotion",
+      "Firebase",
+      "CoreVideo"
+    ],
+    "modelKey": null,
+    "liveSiteUrl": "https://jastip-dice.netlify.app/"
+  },
+  {
     "id": 2,
     "title": "BuDe",
     "videoId": "upW8KZrBRPo",
